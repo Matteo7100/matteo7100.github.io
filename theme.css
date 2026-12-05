@@ -167,6 +167,8 @@ html[data-theme="light"] #board-sections a.b-channel-inner:hover .b-channel-name
 }
 @media (max-width: 680px) {
   html[data-theme="light"] .primary-nav { background: #fff; }
+  html[data-theme="light"] .primary-nav .nav-contact,
+  html[data-theme="light"] .primary-nav .nav-contact:hover { background: transparent; }
   html[data-theme="light"] .hero {
     background-image: linear-gradient(160deg, #fffffff0 2%, #ffffffce 45%, transparent 90%), url("assets/gravity-italia.svg");
   }

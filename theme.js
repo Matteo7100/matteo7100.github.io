@@ -3,8 +3,8 @@
   const root = document.documentElement;
   const storageKey = "matteo-albini.appearance";
   const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const validChoice = value => ["light", "dark"].includes(value) ? value : "system";
-  let choice = "system";
+  const validChoice = value => ["light", "dark", "system"].includes(value) ? value : "dark";
+  let choice = "dark";
   try {
     choice = validChoice(localStorage.getItem(storageKey));
   } catch { /* The control also works when browser storage is unavailable. */ }
@@ -29,8 +29,7 @@
     selector.addEventListener("change", () => {
       choice = validChoice(selector.value);
       try {
-        if (choice === "system") localStorage.removeItem(storageKey);
-        else localStorage.setItem(storageKey, choice);
+        localStorage.setItem(storageKey, choice);
       } catch { /* Keep this tab's choice for the current visit. */ }
       apply();
     });
