@@ -1,0 +1,197 @@
+#board-sections {
+  --b-text: #eceee8;
+  --b-body: #b4b9ad;
+  --b-muted: #9fa598;
+  --b-rule: #343a31;
+  --b-accent: #c3f86b;
+  color: var(--b-text);
+  font-family: var(--sans, system-ui), sans-serif;
+}
+#board-sections section[id] { scroll-margin-top: .25rem; }
+#board-sections h2 {
+  margin: 0;
+  color: var(--b-text);
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -.058em;
+}
+.b-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 7vw, 8rem);
+}
+.b-profile-panel {
+  min-width: 0;
+  border-top: 1px solid var(--b-rule);
+  padding-top: clamp(1.6rem, 3vw, 2.7rem);
+}
+.b-lead {
+  max-width: 29ch;
+  margin: 1.8rem 0 0;
+  color: var(--b-text);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  line-height: 1.35;
+  letter-spacing: -.03em;
+}
+.b-copy, .b-caption {
+  color: var(--b-body);
+  max-width: 70ch;
+  margin: .9rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.b-caption { margin-top: .5rem; font-size: .95rem; }
+.b-caption-link, .b-institution-link { color: var(--b-text); text-decoration: underline; text-underline-offset: 3px; }
+.b-about-tabs {
+  display: flex;
+  gap: .25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  padding: .25rem;
+  border: 1px solid var(--b-rule);
+  border-radius: .5rem;
+}
+.b-about-tab {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--b-body);
+  font: 500 .875rem/1.35 var(--sans);
+  text-align: center;
+  transition: background .16s, border-color .16s;
+}
+.b-about-tab:hover { color: var(--b-text); background: color-mix(in srgb, var(--b-accent) 6%, transparent); }
+.b-about-tab[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--b-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--b-accent) 12%, transparent);
+  color: var(--b-text);
+  box-shadow: inset 0 -2px 0 var(--b-accent);
+}
+.b-about-tab:focus-visible, .b-about-panel:focus-visible {
+  outline: 2px solid var(--b-accent);
+  outline-offset: 4px;
+}
+.b-about-panels { display: grid; }
+.b-about-panel { grid-area: 1 / 1; min-width: 0; }
+/* Reserve the taller panel's space so changing views never moves the next section.
+   Visibility and inert keep the inactive panel out of focus and accessibility trees. */
+.b-about-panel[hidden] { display: block; visibility: hidden; pointer-events: none; }
+.b-about-opening {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-bottom: 1.25rem;
+}
+.b-about-photo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--b-rule);
+  border-radius: .5rem;
+}
+.b-about-photo-outside { aspect-ratio: 3 / 4; }
+.b-about-opening .b-lead {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+}
+@media (forced-colors: active) {
+  .b-about-tab[aria-selected="true"] { border: 2px solid Highlight; }
+}
+@media (max-width: 1000px) and (min-width: 761px), (max-width: 400px) {
+  .b-about-opening { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; }
+  .b-about-opening .b-lead { font-size: 1.125rem; }
+}
+@media (max-width: 360px) {
+  .b-about-tab { padding-inline: .55rem; font-size: .8125rem; }
+}
+.b-timeline, .b-contact-list { margin: 0; padding: 0; list-style: none; }
+.b-timeline { margin-top: 2rem; }
+.b-event { position: relative; padding: 0 0 1.75rem 1.55rem; }
+.b-event:last-child { padding-bottom: 0; }
+.b-event::before {
+  content: '';
+  position: absolute;
+  top: .35rem;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--b-accent);
+}
+.b-event:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(.35rem + 8px);
+  bottom: -.35rem;
+  left: 3.5px;
+  width: 1px;
+  background: var(--b-rule);
+}
+.b-date, .b-channel-value, .b-channel-action {
+  font-family: var(--mono, ui-monospace), monospace;
+  font-size: .78rem;
+  font-weight: 400;
+}
+.b-date { display: block; line-height: 1.3; color: var(--b-accent); }
+.b-qualification {
+  margin: .6rem 0 0;
+  max-width: 36ch;
+  color: var(--b-text);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.b-institution { margin: .4rem 0 0; color: var(--b-text); font-size: .95rem; }
+.b-qualification-with-status { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+.b-skills, .b-contact {
+  border-top: 1px solid var(--b-rule);
+  padding-top: clamp(1.75rem, 3.6vw, 3.25rem);
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+.b-skills .b-section-intro { margin-bottom: 1.65rem; }
+.b-skills .b-copy { max-width: 65ch; }
+.b-contact {
+  display: grid;
+  grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  margin-bottom: clamp(4rem, 7vw, 7rem);
+}
+.b-contact .b-copy { max-width: 34ch; }
+.b-channel { border-bottom: 1px solid var(--b-rule); }
+.b-channel:first-child { border-top: 1px solid var(--b-rule); }
+.b-channel-inner {
+  display: grid;
+  grid-template-columns: minmax(5rem,auto) minmax(0,1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3.9rem;
+  padding: .8rem .2rem .8rem 0;
+  color: var(--b-text);
+  text-decoration: none;
+}
+.b-channel-name { font-size: 1.12rem; letter-spacing: -.025em; }
+.b-channel-value { color: var(--b-body); overflow-wrap: anywhere; text-align: right; }
+.b-channel-action { color: var(--b-accent); font-size: 1.05rem; }
+.b-channel-inner:hover .b-channel-name { text-decoration: underline; text-underline-offset: 4px; }
+.b-channel-inner:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .b-profile-grid, .b-contact { grid-template-columns: 1fr; }
+  .b-profile-grid { gap: 3rem; }
+  .b-contact { gap: 1.6rem; }
+  .b-lead { margin-top: 1.25rem; }
+  .b-timeline { margin-top: 1.65rem; }
+}
+@media (max-width: 385px) {
+  .b-channel-inner { grid-template-columns: minmax(0,1fr) auto; gap: 2px 8px; }
+  .b-channel-value { grid-column: 1; text-align: left; }
+  .b-channel-action { grid-column: 2; grid-row: 1 / 3; }
+}

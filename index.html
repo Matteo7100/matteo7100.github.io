@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <script src="theme.js"></script>
+  <meta name="description" content="I'm Matteo Albini, a master's student at Politecnico di Milano. Explore my robotics and physical AI projects in manipulation, perception and autonomous control.">
+  <link rel="canonical" href="https://matteoalbini.github.io/">
+  <title>Matteo Albini — Engineering Notebook</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="carousel.css">
+  <link rel="stylesheet" href="skills-map.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="projects.js" defer></script>
+  <script src="skills-data.js" defer></script>
+  <script src="skills-map.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="gravity.js" defer></script>
+  <script src="carousel.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <a class="brand" href="#top" aria-label="Matteo Albini, overview">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Matteo Albini</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <i class="hamb" aria-hidden="true"></i></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#top" aria-current="location">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-contact" href="#contact">Contact <span class="northeast" aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="appearance-control">
+        <label class="sr-only" for="appearance">Color theme</label>
+        <span class="appearance-symbol" aria-hidden="true"></span>
+        <select id="appearance" title="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="gravity-field" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="kicker"><span class="signal" aria-hidden="true"></span> Personal engineering notebook</div>
+          <h1 id="hero-title">Matteo Albini<span>.</span></h1>
+          <p class="lead">I explore <strong>robotics and physical AI</strong>, from how a robot interprets a scene and picks up an object to the autonomous flight of a drone.</p>
+          <p class="intro-detail">I'm a master's student in Automation and Control Engineering at Politecnico di Milano. These projects follow my work from perception and planning to simulation and hardware tests.</p>
+          <div class="hero-actions">
+            <a class="button primary-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="button secondary-button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="project-board wrap" aria-labelledby="board-title">
+      <div class="board-header">
+        <h2 id="board-title"><span class="board-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Project board</h2>
+        <div id="filters" class="filters" role="group" aria-label="Filter projects by topic"></div>
+        <div class="project-carousel-controls" role="group" aria-label="Project navigation">
+          <output id="project-range" aria-label="Visible projects" aria-live="polite"></output>
+          <button id="previous-project" type="button" aria-label="Previous project" aria-controls="project-grid" disabled><span aria-hidden="true">←</span></button>
+          <button id="next-project" type="button" aria-label="Next project" aria-controls="project-grid" disabled><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div id="project-grid" class="project-grid project-track" tabindex="0"
+           role="group" aria-roledescription="carousel" aria-label="Projects"></div>
+      <p class="sr-only" id="project-count" aria-live="polite"></p>
+      <p class="project-more">
+        <a href="https://github.com/Matteo7100" target="_blank" rel="noopener noreferrer">Explore more projects on GitHub <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+    <div id="board-sections"></div>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <a class="brand small-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> Matteo Albini</a>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-toolbar"><span class="kicker"><span class="signal" aria-hidden="true"></span> Project file</span><button type="button" class="close-dialog" aria-label="Close project">Close <span aria-hidden="true">×</span></button></div>
+    <div id="project-detail"></div>
+  </dialog>
+</body>
+</html>
