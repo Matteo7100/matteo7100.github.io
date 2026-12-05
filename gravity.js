@@ -8,6 +8,7 @@
   if (!ctx) return;
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = matchMedia("(max-width: 680px)");
   const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
   const bands = 18;
   let bg, veilRgb, palette;
@@ -164,7 +165,7 @@
 
   function draw(time) {
     frame=0;
-    if (!visible || document.hidden) return;
+    if (mobile.matches || !visible || document.hidden) return;
     if (resized) layout();
     const dt=last ? Math.min(time-last,60) : 16;
     const mix=1-Math.exp(-dt/100);
@@ -177,12 +178,12 @@
     else last=0;
   }
   function requestFrame() {
-    if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw);
+    if (!mobile.matches && !frame && visible && !document.hidden) frame=requestAnimationFrame(draw);
   }
   function resize() { resized=true; requestFrame(); }
   function reset() { target={ ...home }; requestFrame(); }
   function track(event) {
-    if (motion.matches || (event.pointerType==="touch" && !event.isPrimary)) return;
+    if (mobile.matches || motion.matches || (event.pointerType==="touch" && !event.isPrimary)) return;
     const box=hero.getBoundingClientRect();
     if (!box.width || !box.height) return;
     target={ x:clamp((event.clientX-box.left)/box.width,0,1), y:clamp((event.clientY-box.top)/box.height,0,1) };
@@ -194,6 +195,13 @@
   hero.addEventListener("pointercancel",reset,{ passive:true });
   hero.addEventListener("pointerup",event=>{ if(event.pointerType!=="mouse") reset(); },{ passive:true });
   motion.addEventListener("change",()=>{ point={ ...home }; reset(); });
+  // Mobile uses the proportional CSS background; resume the canvas on desktop.
+  mobile.addEventListener("change",()=>{
+    if (frame) cancelAnimationFrame(frame);
+    frame=0;
+    last=0;
+    resize();
+  });
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(hero);
   else window.addEventListener("resize",resize,{ passive:true });
   if ("IntersectionObserver" in window) new IntersectionObserver(entries=>{
